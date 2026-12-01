@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "henka-contracts"
+version = "0.1.0"
+description = "Versioned evidence and investigation contracts for HENKA"
+requires-python = ">=3.12,<3.14"
+dependencies = ["pydantic>=2.11,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/henka_contracts"]

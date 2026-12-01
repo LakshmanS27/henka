@@ -1,0 +1,31 @@
+[
+  {
+    "id": "local",
+    "provider": "local",
+    "model": "replace-with-your-served-model-id",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "local_only": true,
+    "supports_tools": true,
+    "structured_output": "tool"
+  },
+  {
+    "id": "openai",
+    "provider": "openai",
+    "model": "replace-with-your-model-id",
+    "api_key_env": "OPENAI_API_KEY",
+    "allow_cloud_egress": false,
+    "input_price_per_million": null,
+    "output_price_per_million": null,
+    "pricing_version": null
+  },
+  {
+    "id": "anthropic",
+    "provider": "anthropic",
+    "model": "replace-with-your-model-id",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "allow_cloud_egress": false,
+    "input_price_per_million": null,
+    "output_price_per_million": null,
+    "pricing_version": null
+  }
+]

@@ -1,0 +1,13 @@
+"""Deployment-scoped, fenced JSON stores. Keys never authorize repository access."""
+
+from typing import Any, Protocol
+
+
+class ReviewCacheStore(Protocol):
+    async def get(self, key: str) -> dict[str, Any] | None: ...
+    async def put(self, key: str, value: dict[str, Any]) -> None: ...
+
+
+class PayloadStore(Protocol):
+    async def get(self, key: str) -> dict[str, Any] | None: ...
+    async def put(self, key: str, value: dict[str, Any]) -> None: ...

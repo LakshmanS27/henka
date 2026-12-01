@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "henka-analysis"
+version = "0.1.0"
+description = "Deterministic, snapshot-grounded change impact analysis"
+requires-python = ">=3.12,<3.14"
+dependencies = ["henka-contracts", "networkx>=3.4,<4"]
+
+[tool.uv.sources]
+henka-contracts = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/henka_analysis"]

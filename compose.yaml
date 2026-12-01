@@ -1,0 +1,175 @@
+name: henka
+
+x-backend: &backend
+  image: henka-backend:local
+  build:
+    context: .
+    dockerfile: infra/docker/backend.Dockerfile
+  environment: &backend-env
+    HENKA_DATABASE_URL: postgresql+psycopg://henka:${POSTGRES_PASSWORD:-henka-local}@postgres:5432/henka
+    HENKA_API_TOKEN: ${HENKA_API_TOKEN:?Set HENKA_API_TOKEN in .env using scripts/setup_local.py}
+    HENKA_REPOSITORY_ROOTS: '["/repositories","/data/github"]'
+    HENKA_ARTIFACT_ROOT: /data/artifacts
+    HENKA_CACHE_ROOT: /data/cache
+    HENKA_AI_PROFILES_FILE: /config/providers.json
+    HENKA_AI_DEFAULT_PROFILE: ${HENKA_AI_DEFAULT_PROFILE:-}
+    HENKA_AI_EMBEDDING_PROFILE: ${HENKA_AI_EMBEDDING_PROFILE:-}
+    HENKA_GITHUB_FETCH_ENABLED: ${HENKA_GITHUB_FETCH_ENABLED:-false}
+    HENKA_GITHUB_WEBHOOK_SECRET: ${HENKA_GITHUB_WEBHOOK_SECRET:-}
+    HENKA_GITHUB_REPOSITORIES: ${HENKA_GITHUB_REPOSITORIES:-{}}
+    HENKA_GITHUB_INSTALLATIONS: ${HENKA_GITHUB_INSTALLATIONS:-{}}
+    HENKA_GITHUB_APP_ID: ${HENKA_GITHUB_APP_ID:-}
+    HENKA_GITHUB_APP_PRIVATE_KEY_FILE: /run/henka-github/private-key.pem
+    HENKA_GITHUB_MIRROR_ROOT: /data/github
+    HENKA_ALLOWED_ORIGINS: '["http://localhost:8080","http://127.0.0.1:8080"]'
+    HENKA_ALLOWED_HOSTS: '["localhost","127.0.0.1","api"]'
+    VLLM_API_KEY: ${VLLM_API_KEY:-}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    OTEL_SDK_DISABLED: 'true'
+  volumes:
+    - ${HENKA_REPOSITORIES_DIR:-./repositories}:/repositories:ro
+    - provider-config:/config:ro
+    - artifacts:/data/artifacts
+    - analysis-cache:/data/cache
+    - github-mirrors:/data/github
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  extra_hosts: [host.docker.internal:host-gateway]
+  tmpfs:
+    - /tmp:size=512m,mode=1777
+
+services:
+  provider-config:
+    image: henka-backend:local
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    user: '0:0'
+    entrypoint:
+      - /app/.venv/bin/python
+      - -c
+      - |
+        import os
+        import stat
+        import tempfile
+        from pathlib import Path
+
+        source_fd = os.open('/run/henka-config/providers.json', os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(source_fd, 'rb') as source:
+            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                raise SystemExit('Provider configuration must be a regular file')
+            data = source.read(100001)
+        if len(data) > 100000:
+            raise SystemExit('Provider configuration exceeds the 100 KB size limit')
+
+        directory = Path('/config')
+        directory_fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fchown(directory_fd, 10001, 10001)
+            os.fchmod(directory_fd, 0o700)
+            descriptor, temporary = tempfile.mkstemp(prefix='.providers-', dir=directory)
+            try:
+                with os.fdopen(descriptor, 'wb') as target:
+                    os.fchmod(target.fileno(), 0o400)
+                    os.fchown(target.fileno(), 10001, 10001)
+                    target.write(data)
+                    target.flush()
+                    os.fsync(target.fileno())
+                os.replace(temporary, directory / 'providers.json')
+                os.fsync(directory_fd)
+            finally:
+                Path(temporary).unlink(missing_ok=True)
+        finally:
+            os.close(directory_fd)
+        print('Private provider configuration initialized')
+    command: []
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - type: bind
+        source: ${HENKA_PROVIDERS_FILE:-./config/providers.json}
+        target: /run/henka-config/providers.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - provider-config:/config
+    restart: 'no'
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: henka
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-henka-local}
+      POSTGRES_DB: henka
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U henka -d henka]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:6.3.0-standalone
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports: ['127.0.0.1:${HENKA_ADMINER_PORT:-8081}:8080']
+    depends_on:
+      postgres: {condition: service_healthy}
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: [henka, migrate]
+    depends_on:
+      postgres: {condition: service_healthy}
+      provider-config: {condition: service_completed_successfully}
+    restart: 'no'
+
+  api:
+    <<: *backend
+    command: [henka, serve, --host, 0.0.0.0, --port, '8000']
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      provider-config: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, /app/.venv/bin/python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: [henka, worker, --concurrency, '2']
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      provider-config: {condition: service_completed_successfully}
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 128
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infra/docker/frontend.Dockerfile
+    ports: ['127.0.0.1:8080:8080']
+    depends_on:
+      api: {condition: service_healthy}
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+volumes:
+  postgres:
+  artifacts:
+  analysis-cache:
+  github-mirrors:
+  provider-config:

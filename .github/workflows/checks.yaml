@@ -1,0 +1,66 @@
+name: Checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: henka
+          POSTGRES_PASSWORD: henka
+          POSTGRES_DB: henka
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U henka -d henka"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      HENKA_TEST_DATABASE_URL: postgresql+psycopg://henka:henka@127.0.0.1:5432/henka
+      OTEL_SDK_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.13.9', enable-cache: true}
+      - name: Verify deterministic installation excludes AI
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/henka-deterministic
+        run: |
+          uv sync --frozen --no-dev
+          "$UV_PROJECT_ENVIRONMENT/bin/python" - <<'PY'
+          import importlib.util
+          import sys
+
+          import henka_analysis
+
+          assert importlib.util.find_spec("henka_ai") is None
+          assert importlib.util.find_spec("langgraph") is None
+          assert "fastapi" not in sys.modules
+          assert "sqlalchemy" not in sys.modules
+          print("Deterministic analysis imports without AI or server imports")
+          PY
+      - run: uv sync --frozen --all-packages --all-extras
+      - run: uv run --no-sync ruff check packages backend ai_services scripts
+      - run: uv run --no-sync mypy packages/contracts/src packages/analysis/src backend/src ai_services/src
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync python scripts/export_openapi.py --check
+      - run: uv run --no-sync python -m benchmarks.runners.run --split development --output /tmp/henka-benchmark.json
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run generate:api && git diff --exit-code -- src/api/generated/schema.ts
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npm audit --audit-level=high
+        working-directory: frontend

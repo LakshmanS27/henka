@@ -1,0 +1,33 @@
+[project]
+name = "henka-backend"
+version = "0.1.0"
+description = "HENKA local API, CLI, and durable investigation worker"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "henka-contracts", "henka-analysis", "fastapi>=0.115,<1", "uvicorn>=0.30,<1",
+  "sqlalchemy>=2.0,<3", "alembic>=1.13,<2", "psycopg[binary,pool]>=3.2,<4",
+  "procrastinate>=3.0,<4", "typer>=0.12,<1", "rich>=13,<15", "httpx>=0.27,<1"
+]
+
+[project.optional-dependencies]
+ai = ["henka-ai"]
+github = ["PyJWT[crypto]>=2.9,<3"]
+
+[project.scripts]
+henka = "henka_backend.cli.main:app"
+
+[tool.uv.sources]
+henka-contracts = { workspace = true }
+henka-analysis = { workspace = true }
+henka-ai = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/henka_backend"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"migrations" = "henka_backend/migrations"
+"alembic.ini" = "henka_backend/alembic.ini"

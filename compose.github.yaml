@@ -1,0 +1,57 @@
+# Explicitly opt in with: docker compose -f compose.yaml -f compose.github.yaml up -d
+# GitHub credentials are mounted only into the worker, never baked into an image.
+services:
+  github-credentials:
+    image: henka-backend:local
+    user: '0:0'
+    entrypoint:
+      - /app/.venv/bin/python
+      - -c
+      - |
+        import os
+        from pathlib import Path
+        source = Path('/run/secrets/github_app_private_key')
+        if source.stat().st_size > 32768:
+            raise SystemExit('GitHub App key exceeds the configured size limit')
+        target = Path('/credentials')
+        target.chmod(0o700)
+        os.chown(target, 10001, 10001)
+        descriptor = os.open(target / 'private-key.pem', os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o400)
+        with os.fdopen(descriptor, 'wb') as stream:
+            stream.write(source.read_bytes())
+            os.fchmod(stream.fileno(), 0o400)
+            os.fchown(stream.fileno(), 10001, 10001)
+        mirrors = Path('/mirrors')
+        os.chown(mirrors, 10001, 10001)
+        mirrors.chmod(0o700)
+        print('GitHub worker credentials initialized')
+    command: []
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    secrets: [github_app_private_key]
+    volumes:
+      - github-credentials:/credentials
+      - github-mirrors:/mirrors
+    restart: 'no'
+
+  worker:
+    environment:
+      HENKA_GITHUB_FETCH_ENABLED: 'true'
+    volumes:
+      - github-credentials:/run/henka-github:ro
+    depends_on:
+      github-credentials: {condition: service_completed_successfully}
+
+  api:
+    environment:
+      HENKA_GITHUB_FETCH_ENABLED: 'true'
+
+secrets:
+  github_app_private_key:
+    file: ${HENKA_GITHUB_APP_PRIVATE_KEY_FILE:?Set the host path of your GitHub App private key}
+
+volumes:
+  github-credentials:

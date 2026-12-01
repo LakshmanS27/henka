@@ -1,0 +1,17 @@
+[
+  {
+    "id": "local", "provider": "local", "model": "replace-with-your-served-model",
+    "base_url": "http://host.docker.internal:11434/v1", "local_only": true,
+    "supports_tools": true, "structured_output": "tool", "context_window_tokens": 8192,
+    "max_input_tokens_per_request": 4096, "context_safety_margin_tokens": 256,
+    "token_counting": "utf8"
+  },
+  {
+    "id": "openai", "provider": "openai", "model": "replace-with-your-selected-openai-model",
+    "api_key_env": "OPENAI_API_KEY", "allow_cloud_egress": false, "structured_output": "tool"
+  },
+  {
+    "id": "anthropic", "provider": "anthropic", "model": "replace-with-your-selected-anthropic-model",
+    "api_key_env": "ANTHROPIC_API_KEY", "allow_cloud_egress": false, "structured_output": "tool"
+  }
+]

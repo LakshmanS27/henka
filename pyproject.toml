@@ -1,0 +1,42 @@
+[project]
+name = "henka-workspace"
+version = "0.1.0"
+description = "Evidence-backed engineering change impact intelligence"
+requires-python = ">=3.12,<3.14"
+dependencies = ["henka-backend"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/contracts", "packages/analysis", "backend", "ai_services"]
+
+[tool.uv.sources]
+henka-contracts = { workspace = true }
+henka-analysis = { workspace = true }
+henka-backend = { workspace = true }
+henka-ai = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "pytest-asyncio>=0.25,<2", "httpx>=0.28,<1", "ruff>=0.11", "mypy>=1.15", "types-networkx>=3.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/contracts/tests", "packages/analysis/tests", "backend/tests", "ai_services/tests"]
+addopts = "--import-mode=importlib -ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires a running PostgreSQL instance", "live: opt-in external provider smoke tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = [".venv", "frontend", "benchmarks/fixtures"]

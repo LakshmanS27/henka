@@ -1,0 +1,770 @@
+[
+  {
+    "id": "alias-01",
+    "family": "alias",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "import lib as pricing\nfrom lib import calculate_0 as calculate\ndef consume_0(value):\n    return pricing.calculate_0(value) + calculate(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_0(value):\n    return value * 3\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_0",
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "alias-02",
+    "family": "alias",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "import lib as pricing\nfrom lib import calculate_1 as calculate\ndef consume_1(value):\n    return pricing.calculate_1(value) + calculate(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_1(value):\n    return value * 4\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_1",
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "alias-03",
+    "family": "alias",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "import lib as pricing\nfrom lib import calculate_2 as calculate\ndef consume_2(value):\n    return pricing.calculate_2(value) + calculate(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_2(value):\n    return value * 5\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_2",
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "benign_comments-01",
+    "family": "benign_comments",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "from lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {
+      "lib.py": "# Explain calculation variant 0\ndef calculate_0(value):\n    return value + 1\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": true,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "benign_comments-02",
+    "family": "benign_comments",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "from lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {
+      "lib.py": "# Explain calculation variant 1\ndef calculate_1(value):\n    return value + 2\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": true,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "benign_comments-03",
+    "family": "benign_comments",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "from lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {
+      "lib.py": "# Explain calculation variant 2\ndef calculate_2(value):\n    return value + 3\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": true,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "benign_docs-01",
+    "family": "benign_docs",
+    "split": "holdout",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "from lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n",
+      "README.md": "Example 0\n"
+    },
+    "target_files": {
+      "README.md": "Expanded usage notes for example 0\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": true,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "benign_docs-02",
+    "family": "benign_docs",
+    "split": "holdout",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "from lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n",
+      "README.md": "Example 1\n"
+    },
+    "target_files": {
+      "README.md": "Expanded usage notes for example 1\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": true,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "benign_docs-03",
+    "family": "benign_docs",
+    "split": "holdout",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "from lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n",
+      "README.md": "Example 2\n"
+    },
+    "target_files": {
+      "README.md": "Expanded usage notes for example 2\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": true,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "cycle-01",
+    "family": "cycle",
+    "split": "development",
+    "base_files": {
+      "cycle.py": "def calculate_0(value):\n    return helper(value)\ndef helper(value):\n    return calculate_0(value)\ndef consume_0(value):\n    return calculate_0(value)\n"
+    },
+    "target_files": {
+      "cycle.py": "def calculate_0(value):\n    return helper(value) + 1\ndef helper(value):\n    return calculate_0(value)\ndef consume_0(value):\n    return calculate_0(value)\n"
+    },
+    "expected_consumers": [
+      "cycle.py:helper",
+      "cycle.py:consume_0"
+    ],
+    "expected_tests": [],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "cycle-02",
+    "family": "cycle",
+    "split": "development",
+    "base_files": {
+      "cycle.py": "def calculate_1(value):\n    return helper(value)\ndef helper(value):\n    return calculate_1(value)\ndef consume_1(value):\n    return calculate_1(value)\n"
+    },
+    "target_files": {
+      "cycle.py": "def calculate_1(value):\n    return helper(value) + 2\ndef helper(value):\n    return calculate_1(value)\ndef consume_1(value):\n    return calculate_1(value)\n"
+    },
+    "expected_consumers": [
+      "cycle.py:helper",
+      "cycle.py:consume_1"
+    ],
+    "expected_tests": [],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "cycle-03",
+    "family": "cycle",
+    "split": "development",
+    "base_files": {
+      "cycle.py": "def calculate_2(value):\n    return helper(value)\ndef helper(value):\n    return calculate_2(value)\ndef consume_2(value):\n    return calculate_2(value)\n"
+    },
+    "target_files": {
+      "cycle.py": "def calculate_2(value):\n    return helper(value) + 3\ndef helper(value):\n    return calculate_2(value)\ndef consume_2(value):\n    return calculate_2(value)\n"
+    },
+    "expected_consumers": [
+      "cycle.py:helper",
+      "cycle.py:consume_2"
+    ],
+    "expected_tests": [],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "deletion-01",
+    "family": "deletion",
+    "split": "validation",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "from lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {
+      "lib.py": "# public function was removed\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_0",
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_categories": [
+      "removed-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "deletion-02",
+    "family": "deletion",
+    "split": "validation",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "from lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {
+      "lib.py": "# public function was removed\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_1",
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_categories": [
+      "removed-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "deletion-03",
+    "family": "deletion",
+    "split": "validation",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "from lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {
+      "lib.py": "# public function was removed\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_2",
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_categories": [
+      "removed-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "dynamic-01",
+    "family": "dynamic",
+    "split": "validation",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "import lib\ndef consume_0(value, name):\n    return getattr(lib, name)(value)\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_0(value):\n    return value * 3\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": true,
+    "supported": true
+  },
+  {
+    "id": "dynamic-02",
+    "family": "dynamic",
+    "split": "validation",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "import lib\ndef consume_1(value, name):\n    return getattr(lib, name)(value)\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_1(value):\n    return value * 4\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": true,
+    "supported": true
+  },
+  {
+    "id": "dynamic-03",
+    "family": "dynamic",
+    "split": "validation",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "import lib\ndef consume_2(value, name):\n    return getattr(lib, name)(value)\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_2(value):\n    return value * 5\n"
+    },
+    "expected_consumers": [],
+    "expected_tests": [],
+    "expected_categories": [],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": true,
+    "supported": true
+  },
+  {
+    "id": "relative-01",
+    "family": "relative",
+    "split": "development",
+    "base_files": {
+      "src/pkg/__init__.py": "",
+      "src/pkg/lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "src/pkg/app.py": "from .lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from pkg.app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {
+      "src/pkg/lib.py": "def calculate_0(value):\n    return value * 3\n"
+    },
+    "expected_consumers": [
+      "src/pkg/app.py:consume_0",
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "relative-02",
+    "family": "relative",
+    "split": "development",
+    "base_files": {
+      "src/pkg/__init__.py": "",
+      "src/pkg/lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "src/pkg/app.py": "from .lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from pkg.app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {
+      "src/pkg/lib.py": "def calculate_1(value):\n    return value * 4\n"
+    },
+    "expected_consumers": [
+      "src/pkg/app.py:consume_1",
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "relative-03",
+    "family": "relative",
+    "split": "development",
+    "base_files": {
+      "src/pkg/__init__.py": "",
+      "src/pkg/lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "src/pkg/app.py": "from .lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from pkg.app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {
+      "src/pkg/lib.py": "def calculate_2(value):\n    return value * 5\n"
+    },
+    "expected_consumers": [
+      "src/pkg/app.py:consume_2",
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "rename-01",
+    "family": "rename",
+    "split": "holdout",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "from lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {},
+    "expected_consumers": [
+      "app.py:consume_0",
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_categories": [
+      "behavioral-impact"
+    ],
+    "deleted_files": [],
+    "renamed_files": {
+      "lib.py": "pricing.py"
+    },
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "rename-02",
+    "family": "rename",
+    "split": "holdout",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "from lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {},
+    "expected_consumers": [
+      "app.py:consume_1",
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_categories": [
+      "behavioral-impact"
+    ],
+    "deleted_files": [],
+    "renamed_files": {
+      "lib.py": "pricing.py"
+    },
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "rename-03",
+    "family": "rename",
+    "split": "holdout",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "from lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {},
+    "expected_consumers": [
+      "app.py:consume_2",
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_categories": [
+      "behavioral-impact"
+    ],
+    "deleted_files": [],
+    "renamed_files": {
+      "lib.py": "pricing.py"
+    },
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "returns-01",
+    "family": "returns",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "from lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_0(value):\n    if value > 1:\n        return {'amount': value}\n    return None\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_0",
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "returns-02",
+    "family": "returns",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "from lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_1(value):\n    if value > 2:\n        return {'amount': value}\n    return None\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_1",
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "returns-03",
+    "family": "returns",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "from lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_2(value):\n    if value > 3:\n        return {'amount': value}\n    return None\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_2",
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_categories": [
+      "return-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "signature-01",
+    "family": "signature",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_0(value):\n    return value + 1\n",
+      "app.py": "from lib import calculate_0\ndef consume_0(value):\n    return calculate_0(value)\n",
+      "tests/test_app.py": "from app import consume_0\ndef test_consume_0():\n    assert consume_0(1) == 2\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_0(value, required):\n    return value + required + 1\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_0",
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_0"
+    ],
+    "expected_categories": [
+      "signature-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "signature-02",
+    "family": "signature",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_1(value):\n    return value + 2\n",
+      "app.py": "from lib import calculate_1\ndef consume_1(value):\n    return calculate_1(value)\n",
+      "tests/test_app.py": "from app import consume_1\ndef test_consume_1():\n    assert consume_1(1) == 3\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_1(value, required):\n    return value + required + 2\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_1",
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_1"
+    ],
+    "expected_categories": [
+      "signature-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  },
+  {
+    "id": "signature-03",
+    "family": "signature",
+    "split": "development",
+    "base_files": {
+      "lib.py": "def calculate_2(value):\n    return value + 3\n",
+      "app.py": "from lib import calculate_2\ndef consume_2(value):\n    return calculate_2(value)\n",
+      "tests/test_app.py": "from app import consume_2\ndef test_consume_2():\n    assert consume_2(1) == 4\n"
+    },
+    "target_files": {
+      "lib.py": "def calculate_2(value, required):\n    return value + required + 3\n"
+    },
+    "expected_consumers": [
+      "app.py:consume_2",
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_tests": [
+      "tests/test_app.py:test_consume_2"
+    ],
+    "expected_categories": [
+      "signature-contract"
+    ],
+    "deleted_files": [],
+    "renamed_files": {},
+    "benign": false,
+    "unresolved_expected": false,
+    "supported": true
+  }
+]

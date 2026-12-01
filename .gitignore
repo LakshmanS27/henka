@@ -1,0 +1,110 @@
+# Private configuration and credentials; keep sanitized templates in Git.
+.env
+.env.*
+!.env.example
+!.env.*.example
+/config/providers.json
+/config/providers.*.json
+!/config/providers.example.json
+/config/*.local.*
+/ai_services/profiles.json
+/ai_services/profiles.*.json
+!/ai_services/profiles.example.json
+.npmrc
+.pypirc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+.aws/
+.ssh/
+.gnupg/
+/secrets/
+
+# Python environments, bytecode, packaging, and tool caches.
+.venv/
+/venv/
+/env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+.tox/
+.nox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+
+# Frontend dependencies and generated build output.
+node_modules/
+.npm/
+.pnpm-store/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+dist/
+build/
+
+# Test, coverage, and browser-run artifacts.
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+*.lcov
+playwright-report/
+test-results/
+blob-report/
+
+# HENKA runtime data, analyzed repositories, caches, and source-bearing reports.
+.henka/
+/artifacts/
+/repositories/
+/data/
+/logs/
+/tmp/
+/backups/
+/dumps/
+/postgres-data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.dump
+*.sql.gz
+*.log
+
+# Benchmark inputs and ground truth stay tracked; generated results do not.
+/benchmarks/results/**
+!/benchmarks/results/.gitkeep
+!/benchmarks/results/README.md
+
+# Local agent/editor state and operating-system files.
+.agents/
+.codex/
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.rej
+
+# Intentionally tracked: uv.lock, package-lock.json, .python-version,
+# docs/openapi.json, frontend/src/api/generated/schema.ts, migrations,
+# benchmark fixture generators, and sanitized configuration examples.

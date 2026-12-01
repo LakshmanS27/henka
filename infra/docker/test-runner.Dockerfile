@@ -1,0 +1,6 @@
+# Dependency preparation is explicit and happens before isolated test execution.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir pytest==9.2.0
+ENV PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+USER 65534:65534
+WORKDIR /workspace
