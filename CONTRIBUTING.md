@@ -109,4 +109,4 @@ Include a concise problem statement, final behavior, affected scope, relevant va
 
 The root [`.gitignore`](.gitignore) excludes private environments and profiles, credentials, analyzed repository clones, runtime reports/captures/caches, generated benchmark results, dependencies, build output, local databases, and editor/agent state. Keep sanitized `.env.example`/provider examples, fixture generators, ground truth, lockfiles, migrations, and generated API contracts in Git. A `.gitignore` rule does not untrack files already committed; inspect staged content before publishing. Sanitize issue attachments as well as commits.
 
-No project license is present in this snapshot. Maintainers need to choose and document the license and contribution terms before presenting a public release as licensed open source; this guide does not assign those terms.
+HENKA uses the [MIT License](LICENSE). Proposed changes to licensing or contribution terms should be discussed with the maintainers.

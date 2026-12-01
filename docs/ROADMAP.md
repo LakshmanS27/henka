@@ -70,10 +70,10 @@ Small documentation, accessibility, diagnostics, and regression-test contributio
 
 ### HENKA-04 — Prepare a reproducible public contribution workflow
 
-- **Work:** maintainers choose and add a license (none is present in this snapshot), define release/versioning and issue triage practices, and provide sanitized issue/PR templates and troubleshooting examples. Review publication inputs for local configuration and source-bearing artifacts.
+- **Work:** preserve the project's [MIT License](../LICENSE), define release/versioning and issue triage practices, and provide sanitized issue/PR templates and troubleshooting examples. Review publication inputs for local configuration and source-bearing artifacts.
 - **Start:** root documentation, `.github/`, `scripts/setup_local.py`, and configuration examples.
 - **Done when:** a fresh contributor can run the demo without provider credentials; install/check commands match CI; maintainers document the project's contribution and licensing choices. Keep lockfiles, migrations, generated API contracts, and fixture-generator code available in Git.
-- **Ownership:** licensing and publication decisions belong to maintainers; contributors can prepare documentation and templates.
+- **Ownership:** licensing changes and publication decisions belong to maintainers; contributors can prepare documentation and templates.
 
 ## P1: performance, review control, and integrations
 

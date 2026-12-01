@@ -247,4 +247,4 @@ Read the [verification record](docs/IMPLEMENTATION_STATUS.md) for what was measu
 
 ## License
 
-A project license has not been added yet. Choosing and documenting it is a maintainer task tracked as HENKA-04 in the [roadmap](docs/ROADMAP.md#henka-04--prepare-a-reproducible-public-contribution-workflow).
+HENKA is available under the [MIT License](LICENSE).
